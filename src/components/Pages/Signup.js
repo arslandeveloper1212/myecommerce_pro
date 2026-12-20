@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Auth.css';
 
 function SignUp() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = location.state?.from || "/";
 
   useEffect(() => {
     const auth = localStorage.getItem("user");
     if (auth) {
-      navigate("/")
+      navigate(returnTo, { replace: true })
     }
-  }, [navigate]);
+  }, [navigate, returnTo]);
 
   const [formData, setFormData] = useState({
 
@@ -50,7 +52,7 @@ function SignUp() {
     const user = { name: formData.name.trim(), email, password: formData.password, address: formData.address.trim() };
     localStorage.setItem("registeredUser", JSON.stringify(user));
     localStorage.setItem("user", JSON.stringify({ name: user.name, email }));
-    navigate("/");
+    navigate(returnTo, { replace: true });
   };
   
 
@@ -107,7 +109,7 @@ function SignUp() {
 
             <button className="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
           </form>
-          <p className="auth-switch">Already have an account? <Link to="/login">Sign in</Link></p>
+          <p className="auth-switch">Already have an account? <Link to="/login" state={{ from: returnTo }}>Sign in</Link></p>
         </div>
       </section>
     </main>

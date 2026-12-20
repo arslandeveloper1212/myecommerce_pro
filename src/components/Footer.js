@@ -6,19 +6,39 @@ const Footer = () => {
     const footerData = [
         {
             section: 'Department',
-            links: ['Macbook', 'Towel', 'Headphone', 'Tablet']
+            links: [
+                { label: 'Macbook', to: '/shop' },
+                { label: 'Towel', to: '/shop' },
+                { label: 'Headphone', to: '/shop' },
+                { label: 'Tablet', to: '/shop' }
+            ]
         },
         {
             section: 'About Us',
-            links: ['Macbook', 'Towel', 'Headphone', 'Tablet']
+            links: [
+                { label: 'Our story', to: '/' },
+                { label: 'Shop', to: '/shop' },
+                { label: 'Contact', to: '/contact' },
+                { label: 'Account', to: '/login' }
+            ]
         },
         {
             section: 'Services',
-            links: ['Macbook', 'Towel', 'Headphone', 'Tablet']
+            links: [
+                { label: 'Shopping', to: '/shop' },
+                { label: 'Cart', to: '/cart' },
+                { label: 'Checkout', to: '/checkout' },
+                { label: 'Contact', to: '/contact' }
+            ]
         },
         {
             section: 'Help',
-            links: ['Macbook', 'Towel', 'Headphone', 'Tablet']
+            links: [
+                { label: 'Help center', to: '/contact' },
+                { label: 'Delivery', to: '/contact' },
+                { label: 'Returns', to: '/contact' },
+                { label: 'Payment', to: '/checkout' }
+            ]
         }
     ];
 
@@ -28,7 +48,7 @@ const Footer = () => {
                 <div className='row'>
                     <div className='col-lg-4 col-md-6 col-12'>
                         <div className='row'>
-                            <img src='https://assets-global.website-files.com/63e857eaeaf853471d5335ff/63e86ab4c21faa7bc0bd90dd_Logo.svg' style={{ width: "200px", paddingBottom: "30px" }} alt='img-fluid' />
+                            <Link to="/" className="text-decoration-none fw-bold fs-2 text-dark mb-4">Shopcart<span className="text-success">.</span></Link>
                             <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit.</p>
                             <p>Accepted Payments</p>
                             <div className='pay_controls' style={{ gap: "10px" }}>
@@ -76,7 +96,7 @@ const Footer = () => {
                                    
                                     {item.links.map((link, idx) => (
                                         <p key={idx} >
-                                            <Link style={{textDecoration:"none", color:"black"}} to="#">{link}</Link>
+                                            <Link style={{textDecoration:"none", color:"black"}} to={link.to}>{link.label}</Link>
                                         </p>
                                     ))}
                                 </div>

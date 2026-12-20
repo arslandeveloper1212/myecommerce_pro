@@ -30,7 +30,7 @@ const CartDataPage = () => {
       navigate("/checkout");
     } else {
       // User is not logged in, redirect to login page
-      navigate("/login");
+      navigate("/login", { state: { from: "/checkout" } });
     }
   };
 
@@ -49,12 +49,12 @@ const CartDataPage = () => {
                   <div className="cart-items">
                       {cart.slice(0, itemsToShow).map((item, index) => (
                         <article key={index} className="cart-item">
-                          <Link to={`/cartdatapage/${item.id}`} className="cart-item-image">
+                          <Link to={`/cart/${item.id}`} className="cart-item-image">
                             <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
                           </Link>
                           <div className="cart-item-info">
                             <div>
-                              <Link className="cart-item-title" to={`/cartdatapage/${item.id}`}>{item.title}</Link>
+                              <Link className="cart-item-title" to={`/cart/${item.id}`}>{item.title}</Link>
                               <p>{item.desc}</p>
                               <strong>${item.price}</strong>
                             </div>

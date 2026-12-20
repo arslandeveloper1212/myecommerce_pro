@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useParams, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -22,6 +22,11 @@ const Headphone = lazy(() => import('./components/MegaMenuClicker.js/Headphone')
 const ContactForm = lazy(() => import('./components/Pages/ContactForm'));
 const Checkout = lazy(() => import('./components/Pages/Checkout'));
 
+const CartDetailRedirect = () => {
+  const { id } = useParams();
+  return <Navigate to={`/cart/${id}`} replace />;
+};
+
 function App() {
   const location = useLocation();
 
@@ -37,10 +42,13 @@ function App() {
       <Suspense fallback={<div className="route-loader" aria-label="Loading page"><span /></div>}>
         <Routes>
           <Route path='/' element={<Home />} />
-          <Route path='/cartdatapage' element={<CartDataPage />} />
-          <Route path='/cartdatapage/:id' element={<CartDetailPage />} />
+          <Route path='/cart' element={<CartDataPage />} />
+          <Route path='/cart/:id' element={<CartDetailPage />} />
+          <Route path='/cartdatapage' element={<Navigate to="/cart" replace />} />
+          <Route path='/cartdatapage/:id' element={<CartDetailRedirect />} />
           <Route path='/shop' element={<ShopPage />} />
-          <Route path='/contact-form' element={<ContactForm />} />
+          <Route path='/contact' element={<ContactForm />} />
+          <Route path='/contact-form' element={<Navigate to="/contact" replace />} />
           <Route path='/checkout' element={<Checkout />} />
           <Route path='/logout' element={<Logout />} />
           <Route path='/category'>

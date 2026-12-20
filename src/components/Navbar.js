@@ -18,7 +18,7 @@ const Navbar = () => {
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const handleClick = (e) => {
-    Navigate("/cartdatapage")
+    Navigate("/cart")
   }
 
   return (
@@ -30,7 +30,7 @@ const Navbar = () => {
           <div className='row'>
             <div className='navbar_controls d-flex justify-content-between align-items-center my-3'>
 
-              <Link to="/"> <img src='https://uploads-ssl.webflow.com/63e857eaeaf853471d5335ff/63e86ab4c21faa7bc0bd90dd_Logo.svg' className='img-fluid' alt='logo' />
+              <Link to="/" className="text-decoration-none fw-bold fs-4 text-dark">Shopcart<span className="text-success">.</span>
               </Link>
               <div className='mega_menu_list_navbar'>
                 <MegaMenu />

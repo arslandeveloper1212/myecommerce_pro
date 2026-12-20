@@ -20,7 +20,7 @@ const Allproducthere = () => {
         dispatch(addcart(item));
         toast.success(`${item.title} added to cart`, {
           onClick: () => {
-            navigate("/cartdatapage"); // Redirect to the shopping cart page
+            navigate("/cart");
           },
           position: "bottom-right",
          
@@ -58,7 +58,7 @@ const Allproducthere = () => {
                             .filter(item => !selectedCategory || item.category === selectedCategory)
                             .map((item, i) => (
                                 <article key={i} className="product-card">
-                                        <Link to={`/cartdatapage/${item.id}`} className="product-card-image">
+                                        <Link to={`/cart/${item.id}`} className="product-card-image">
                                             <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
                                         </Link>
                                         <div className="product-card-body">

@@ -53,7 +53,7 @@ const CartDetailPage = () => {
                             <strong style={{ fontSize: "23px", marginTop: "20px" }}>${product.price}</strong>
                             <p style={{ marginTop: "20px" }}>Rating: {product.rating}</p>
                             <div className='p-addtocart'>
-                                <Link to={`/cartdatapage`}>
+                                <Link to="/cart">
                                     <button>Shopping Cart</button>
                                 </Link>
                             </div>

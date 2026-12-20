@@ -21,7 +21,7 @@ const ShopPage = () => {
     const add = (item) => {
         dispatch(addcart(item));
         toast.success(`${item.title} added to cart`, {
-            onClick: () => navigate("/cartdatapage"),
+            onClick: () => navigate("/cart"),
             position: "bottom-right",
         });
     };
@@ -117,7 +117,7 @@ const ShopPage = () => {
                             <div className="product-grid">
                                 {visibleProducts.map((item) => (
                                     <article key={item.id} className="product-card">
-                                        <Link to={`/cartdatapage/${item.id}`} className="product-card-image">
+                                        <Link to={`/cart/${item.id}`} className="product-card-image">
                                             <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
                                         </Link>
                                         <div className="product-card-body">

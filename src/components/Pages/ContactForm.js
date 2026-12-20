@@ -9,7 +9,7 @@ const ContactForm = () => {
                 <h1 className='text-center'>Contact form </h1>
                 <div className='row align-items-center d-flex py-5 px-5'>
                     <div className='col-md-6 col-lg-6 col-12 d-sm-none d-lg-block d-md-block'>
-                        <img src="https://img.freepik.com/free-vector/mobile-messaging-modern-communication-technology-online-chatting-sms-texting-modern-leisure-activity-guy-checking-email-inbox-with-smartphone_335657-1584.jpg?t=st=1710672659~exp=1710676259~hmac=785b68fbfd41e8e735d494eed98bb60a49ef987860724a182f5048eec450c179&w=826" className='img-fluid' />
+                        <img src="/img/bs.png" alt="Shopcart customer support" className='img-fluid' />
                     </div>
                     <div className='col-md-6 col-lg-6 col-12'>
                         <form className="p-md-5 rounded-3 bg-body-tertiary">

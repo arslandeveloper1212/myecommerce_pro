@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Auth.css';
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = location.state?.from || "/";
 
   useEffect(() => {
     const auth = localStorage.getItem("user");
-    if (auth) navigate("/");
-  }, [navigate]);
+    if (auth) navigate(returnTo, { replace: true });
+  }, [navigate, returnTo]);
 
   const [formData, setFormData] = useState({
     password: '',
@@ -45,7 +47,7 @@ function Login() {
     }
 
     localStorage.setItem("user", JSON.stringify({ name: registeredUser.name, email }));
-    navigate("/");
+    navigate(returnTo, { replace: true });
   };
 
   return (
@@ -89,7 +91,7 @@ function Login() {
 
             <button className="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
           </form>
-          <p className="auth-switch">New to Shopcart? <Link to="/signup">Create an account</Link></p>
+          <p className="auth-switch">New to Shopcart? <Link to="/signup" state={{ from: returnTo }}>Create an account</Link></p>
         </div>
       </section>
     </main>

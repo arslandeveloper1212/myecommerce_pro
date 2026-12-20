@@ -1,10 +1,9 @@
 /* topnav start here */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;500;700;900&display=swap');
 *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   gap: 0px;
 }
 
@@ -18,13 +17,13 @@
 }
 
 .font_roboto{
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 
 html,body{
   overflow-x: hidden;
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 .topnav_bg{
   background: #003d29;
@@ -37,7 +36,7 @@ html,body{
   border-radius: 16px;
   padding: 5px 10px;
   transition: 0.3s ease-in;
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .btn_green_class{
@@ -46,7 +45,7 @@ html,body{
   border-radius: 26px;
   padding: 10px 20px;
   transition: 0.3s ease-in;
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 
 }
 
@@ -73,14 +72,14 @@ border: 1px solid black;
 
 
 .head h1 {
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   font-weight: bolder;
   font-size: 26px;
   
 }
 
 .font_bold h4{
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 font-weight: bold;
 font-size: 20px;
 }
@@ -265,7 +264,7 @@ font-size: 20px;
  } */
 
  .trending_products h3,p{
-  font-family: "Roboto", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
  }
 
 

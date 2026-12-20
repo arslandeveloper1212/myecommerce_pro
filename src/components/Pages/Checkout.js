@@ -25,7 +25,7 @@ const Checkout = () => {
     });
 
     useEffect(() => {
-        if (cart.length === 0 && !success) navigate('/cartdatapage', { replace: true });
+        if (cart.length === 0 && !success) navigate('/cart', { replace: true });
     }, [cart.length, navigate, success]);
 
     const totals = useMemo(() => {

@@ -32,7 +32,7 @@ function MegaMenu() {
 
                     },
                     {
-                        label: <Link className='heading_megamenu' style={{ textDecoration: "none" }} to="/contact-form">Contact Us</Link>,
+                        label: <Link className='heading_megamenu' style={{ textDecoration: "none" }} to="/contact">Contact Us</Link>,
                         key: "contact",
 
                     },
@@ -63,7 +63,7 @@ function MegaList() {
                         },
                         
                         {
-                            label: <Link className='heading_megamenu' style={{ textDecoration: "none" }} to="/category/Laptop">Laptop</Link>,
+                            label: <Link className='heading_megamenu' style={{ textDecoration: "none" }} to="/category/laptop">Laptop</Link>,
                             key: "Laptop",
                         },
                     ]
