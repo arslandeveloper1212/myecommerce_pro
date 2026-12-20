@@ -1,10 +1,9 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { FrequentlyAskedQuestiondetail } from './Getupdata';
 
 
 export const FrequentlyAskedQuestion = () => {
-    const [Question, GetQuestion] = useState(FrequentlyAskedQuestiondetail);
-    console.log(Question)
+    const Question = FrequentlyAskedQuestiondetail;
     return (
         <div>
             <div className='container'>

@@ -24,6 +24,7 @@ const CartDetailPage = () => {
                         <div className='col-lg-7 col-md-6 col-12'>
                             <ReactImageMagnify {...{
                                 smallImage: {
+                                    // eslint-disable-next-line jsx-a11y/img-redundant-alt
                                     alt: product.title,
                                     isFluidWidth: true,
                                     src: currentImage || product.image // Use currentImage if set, otherwise use main product image
@@ -40,7 +41,7 @@ const CartDetailPage = () => {
                                     <img
                                         key={index}
                                         src={image}
-                                        alt={`Image ${index + 1}`}
+                                        alt={`${product.title} view ${index + 1}`}
                                         style={{ marginRight: '10px', marginBottom: '10px', width: '100px', height: 'auto', cursor: 'pointer' }}
                                         onClick={() => handleThumbnailClick(image)} // Click handler to set current image
                                     />

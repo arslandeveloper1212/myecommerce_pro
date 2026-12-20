@@ -1,9 +1,7 @@
-import React, { useState } from 'react'
+import React from 'react'
 import getupdata from './Getupdata';
 const GetUpTo = () => {
-    const [item, Setitem] = useState(getupdata);
-
-    console.log(item);
+    const item = getupdata;
     return (
         <div className="container">
             <div className='row'>

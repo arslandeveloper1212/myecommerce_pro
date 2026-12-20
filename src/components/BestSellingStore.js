@@ -1,8 +1,7 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { SellingStore } from './Getupdata'
 const BestSellingStore = () => {
-    const [data, getdata] = useState(SellingStore);
-    console.log(data);
+    const data = SellingStore;
     return (
         <div className='container'>
             <div className='row'>

@@ -1,9 +1,8 @@
-import React,{useState} from 'react'
+import React from 'react'
 import choose from './Pages/Choosedata'
 import Chooseshow from './Chooseshow';
 const Choosebybrand = () => {
-    const [datahere, Setdata]= useState(choose);
-    console.log(datahere);
+    const datahere = choose;
     return (
        <div>
         

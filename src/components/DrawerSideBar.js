@@ -8,8 +8,6 @@ import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 
 import CloseIcon from '@mui/icons-material/Close'; // Import CloseIcon
 
-const { SubMenu } = Menu;
-
 function MegaMenu() {
     const [drawerVisible, setDrawerVisible] = React.useState(false);
 

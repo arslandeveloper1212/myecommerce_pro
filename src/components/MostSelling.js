@@ -1,13 +1,9 @@
 import React from 'react';
 import Slider from "react-slick";
 import RatingStar from './RatingStar';
-import { useDispatch } from 'react-redux';
-import { addcart } from './Redux/slices/cartslices';
 import { MostSelling } from '../components/Pages/CartData';
 
 const MostSellingComponent = () => {
-    const dispatch = useDispatch();
-
     var settings = {
         dots: false,
         infinite: false,

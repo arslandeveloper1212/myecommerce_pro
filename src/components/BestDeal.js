@@ -1,16 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Slider from "react-slick";
 import RatingStar from './RatingStar';
-import AddtoCartbutton from './AddtoCartbutton';
-import { useDispatch, useSelector } from 'react-redux';
-import { addcart } from './Redux/slices/cartslices';
 import { bestDeal } from './Pages/CartData';
 import { Link } from 'react-router-dom';
 
 const BestDeal = () => {
-    const getitem = useSelector((state) => state.allcart.products);
-    const dispatch = useDispatch();
-    const [data, useData] = useState(bestDeal);
+    const data = bestDeal;
 
     var settings = {
         dots: false,
