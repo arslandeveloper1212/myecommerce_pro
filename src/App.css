@@ -1,0 +1,38 @@
+:root {
+  --brand: #003d29;
+  --brand-dark: #002a1d;
+  --brand-light: #e7f6f0;
+  --ink: #17211e;
+  --muted: #66736f;
+}
+
+body {
+  color: var(--ink);
+  background: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.route-loader {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+
+.route-loader span {
+  width: 42px;
+  height: 42px;
+  border: 3px solid var(--brand-light);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: route-spin .7s linear infinite;
+}
+
+@keyframes route-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loader span {
+    animation: none;
+  }
+}

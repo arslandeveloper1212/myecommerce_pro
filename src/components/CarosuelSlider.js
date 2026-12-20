@@ -1,59 +1,34 @@
 import React from "react";
-import Slider from "react-slick";
-import myImage from '../images/hero.jpg'; // Corrected image paths
-import myImage2 from '../images/back.png'; // Corrected image paths
-import myImage3 from '../images/hero.jpg'; // Corrected image paths
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import { Link } from "react-router-dom";
+import heroImage from "../images/hero.jpg";
 
 const CarosuelSlider = () => {
-  const settings = {
-    dots: false, // Set dots to true to show navigation dots
-    infinite: true,
-    autoplay: true,
-    speed: 1000, // Set speed to a reasonable value, e.g., 1000ms
-    slidesToShow: 1,
-    slidesToScroll: 1,
-
-  };
   return (
-    <div>
-      <div className="d-sm-none d-lg-block d-md-block carouselslider_image_shown">
-        <Slider {...settings}>
-
-          <div>
-            <img
-              src={myImage2}
-              alt="background-img"
-              className="img-fluid"
-              style={{ height: "60%", width: "100%", objectFit: "cover", backgroundRepeat: "no-repeat" }}
-            />
+    <section className="home-hero">
+      <img
+        className="home-hero-image"
+        src={heroImage}
+        alt="Modern living room with premium furniture"
+        fetchPriority="high"
+        decoding="async"
+      />
+      <div className="home-hero-overlay" />
+      <div className="container home-hero-container">
+        <div className="home-hero-copy">
+          <span className="home-eyebrow">Fresh finds for everyday living</span>
+          <h1>Discover more.<br /><em>Love every detail.</em></h1>
+          <p>Curated essentials, standout style, and prices worth talking about—all in one place.</p>
+          <div className="home-hero-actions">
+            <Link to="/shop" className="home-primary-button">Shop collection <span aria-hidden="true">→</span></Link>
+            <Link to="/category/furniture" className="home-secondary-button">Explore furniture</Link>
           </div>
-          <div>
-            <img
-              src={myImage2}
-              alt="background-img"
-              className="img-fluid "
-              style={{ height: "100%", width: "100%", objectFit: "cover", backgroundRepeat: "no-repeat" }}
-            />
+          <div className="home-trust">
+            <span><b>4.9</b> customer rating</span>
+            <span><b>Free</b> delivery over $100</span>
           </div>
-        </Slider>
-      </div>
-
-      <div className="mobile_carosuelSlider d-lg-none d-md-none d-sm-block">
-        <div style={{ position: "relative" }}>
-          <img
-            src={myImage3}
-            alt="background-img"
-            className="img-fluid"
-            style={{ height: "100%", width: "100%", objectFit: "cover", backgroundRepeat: "no-repeat" }}
-          />
         </div>
-
       </div>
-
-    </div>
-
+    </section>
   );
 }
 

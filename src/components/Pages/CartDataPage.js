@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getCartTotal, removeItem, increaseItemQuantity, decreaseItemQuantity } from '../Redux/slices/cartslices';
 import { Link, useNavigate } from 'react-router-dom';
 import '../../assets/css/style.css'; // Import the CSS file
-import Login from './Login';
+import './CartPage.css';
 
 const CartDataPage = () => {
   const navigate = useNavigate();
@@ -35,73 +35,59 @@ const CartDataPage = () => {
   };
 
   return (
-    <main className="page">
+    <main className="cart-page">
       <section className="shopping-cart dark">
         <div className="container">
           <div className="block-heading">
-            <h2>Shopping Cart</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc quam urna, dignissim nec auctor in, mattis vitae leo.</p>
+            <span>Almost yours</span>
+            <h1>Shopping Cart</h1>
+            <p>Review your picks, adjust quantities, and continue to checkout when you're ready.</p>
           </div>
-          <div className="content">
+          <div className="cart-content">
             {cart.length > 0 ? (
-              <div>
-                <div className="row p-5">
-                  <div className="col-lg-8">
-                    <div className="items pb-5">
+              <div className="cart-layout">
+                  <div className="cart-items">
                       {cart.slice(0, itemsToShow).map((item, index) => (
-                        <div key={index} className="product">
-                          <div className="row border py-sm-4 py-0">
-                            <div className="col-md-3">
-                              <img className="img-fluid mx-auto d-block image" src={item.image} alt={item.title} />
+                        <article key={index} className="cart-item">
+                          <Link to={`/cartdatapage/${item.id}`} className="cart-item-image">
+                            <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                          </Link>
+                          <div className="cart-item-info">
+                            <div>
+                              <Link className="cart-item-title" to={`/cartdatapage/${item.id}`}>{item.title}</Link>
+                              <p>{item.desc}</p>
+                              <strong>${item.price}</strong>
                             </div>
-                            <div className="col-md-9">
-                              <div className="info">
-                                <div className="product-name">
-                                  <Link to={`/cartdatapage/${item.id}`}>{item.title}</Link>
-                                  <div className="product-info">
-                                    <h5 className=''>Price: <strong className="value fs-4">${item.price}</strong></h5>
-                                    <div className='m-2'>Quantity: &nbsp;
-                                      <button className="btn btn-outline-secondary btn-sm" onClick={() => dispatch(decreaseItemQuantity(item.id))}>-</button>
-                                      <span className="mx-2">{item.quantity}</span>
-                                      <button className="btn btn-outline-secondary btn-sm" onClick={() => dispatch(increaseItemQuantity(item.id))}>+</button>
-                                    </div>
-                                    <div>
-                                      <button className='btn btn-danger btn-sm mt-2' onClick={() => removeHere(item.id)}>Remove</button>
-                                    </div>
-                                  </div>
-                                </div>
+                            <div className="cart-item-actions">
+                              <div className="quantity-control" aria-label={`Quantity for ${item.title}`}>
+                                <button aria-label="Decrease quantity" onClick={() => dispatch(decreaseItemQuantity(item.id))}>−</button>
+                                <span>{item.quantity}</span>
+                                <button aria-label="Increase quantity" onClick={() => dispatch(increaseItemQuantity(item.id))}>+</button>
                               </div>
+                              <button className="remove-button" onClick={() => removeHere(item.id)}>Remove</button>
                             </div>
                           </div>
-                        </div>
+                        </article>
                       ))}
-                    </div>
                   </div>
-                  <div className="col-lg-4">
-                    <div className="summary">
-                      <h3>Summary</h3>
-                      <div className="summary-item"><span className="text">Total Quantity</span><span className="price"><strong>{totalQuantity}</strong></span></div>
-                      <br></br>
-                      <div className="summary-item"><span className="text">Total Price</span><span className="price">$ <strong>&nbsp; {totalPrice}</strong></span></div>
-                      <br></br>
-                      <button className="btn btn-primary btn-lg btn-block mt-4 col-12" onClick={onLoginPage}>Checkout</button>
-                    </div>
-                  </div>
-                </div>
+                  <aside className="cart-summary">
+                    <span>Order summary</span>
+                    <h2>Ready to checkout?</h2>
+                    <div className="summary-row"><span>Items</span><strong>{totalQuantity}</strong></div>
+                    <div className="summary-row summary-total"><span>Total</span><strong>${totalPrice}</strong></div>
+                    <button className="checkout-button" onClick={onLoginPage}>Continue to checkout <span aria-hidden="true">→</span></button>
+                    <p>Secure checkout · Free returns within 30 days</p>
+                  </aside>
                 {cart.length > itemsToShow && (
-                  <div className="row justify-content-center p-4">
-                    <div className="col-lg-8 text-center">
-                      <button className="btn btn-secondary" onClick={loadMoreItems}>Load More</button>
-                    </div>
-                  </div>
+                  <button className="load-more-button" onClick={loadMoreItems}>Load more items</button>
                 )}
               </div>
             ) : (
-              <div className="row justify-content-center p-4">
-                <div className="col-lg-8 text-center">
-                  <p>Your cart is empty</p>
-                  <Link to="/" className="btn btn-secondary">Continue Shopping</Link>
-                </div>
+              <div className="empty-cart">
+                <span aria-hidden="true">○</span>
+                <h2>Your cart is waiting</h2>
+                <p>Add a few favorites and they'll appear here.</p>
+                <Link to="/shop" className="continue-shopping">Explore the shop <span aria-hidden="true">→</span></Link>
               </div>
             )}
           </div>

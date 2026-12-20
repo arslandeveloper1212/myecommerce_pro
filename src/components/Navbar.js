@@ -15,6 +15,7 @@ import DrawerSideBar from './DrawerSideBar';
 const Navbar = () => {
   const item = useSelector(state => state.allcart.cart)
   const Navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const handleClick = (e) => {
     Navigate("/cartdatapage")
@@ -46,7 +47,9 @@ const Navbar = () => {
               <div className='section_nav_wrapper'>
 
                 <PersonOutlineIcon />
-                <span className='mb-0' style={{ cursor: "pointer" }}>Account </span>
+                <Link className='mb-0 text-decoration-none text-dark' to={user ? "/logout" : "/login"}>
+                  {user ? "Logout" : "Account"}
+                </Link>
                 &nbsp;
                 <Badge badgeContent={item.length} color="primary">
                   <AddShoppingCartIcon onClick={handleClick} />

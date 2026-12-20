@@ -1,138 +1,98 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-function Login() {
+import './Auth.css';
 
+function Login() {
   const navigate = useNavigate();
 
-  useEffect(()=>{
+  useEffect(() => {
     const auth = localStorage.getItem("user");
-  if(auth){
-    navigate("/")
-  }
-});
-  
-  const [formData, setFormData] = useState({
-    
-    password: '',
-    email: '',
-  });
+    if (auth) navigate("/");
+  }, [navigate]);
 
-  const [errors, setErrors] = useState({
-   
+  const [formData, setFormData] = useState({
     password: '',
     email: '',
   });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
+    setFormData({ ...formData, [name]: value });
+    setErrors({ ...errors, [name]: '' });
+    setStatus('');
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("login successful")
-    // const { email,password } = formData;
-    // const res = await fetch("http://localhost:4004/login", {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json"
-    //   },
-    //   body: JSON.stringify({
-    //     email,password
-    //   })
+    const nextErrors = {};
+    const email = formData.email.trim().toLowerCase();
+    if (!email) nextErrors.email = 'Email is required';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = 'Enter a valid email';
+    if (!formData.password) nextErrors.password = 'Password is required';
 
-    // });
-
-    // const datahit = await res.json();
-    // if (datahit.status === 422 || !datahit) {
-    //   alert("registered not complete");
-    //   console.log("not registered");
-    // } else {
-    //   alert("registered completed successfully");
-    //   localStorage.setItem("user", JSON.stringify(datahit));
-    //   console.log("registered")
-    //   navigate("/")
-    //   setFormData({...formData, email: "", password: "" })
-    // }
-
-  
-
-
-    // Basic validation
-    let hasError = false;
-    const newErrors = {  password: '', email: '' };
-
-  
-
-    if (formData.password === '') {
-      newErrors.password = 'Password is required';
-      hasError = true;
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      return;
     }
 
-    if (formData.email === '') {
-        newErrors.email = '@example.com';
-        hasError = true;
-      }
-
-    if (hasError) {
-      setErrors(newErrors);
-    } else {
-      // Here, you can perform your login logic
-      console.log('Login data:', formData);
+    const registeredUser = JSON.parse(localStorage.getItem("registeredUser") || "null");
+    if (!registeredUser || registeredUser.email !== email || registeredUser.password !== formData.password) {
+      setStatus('Email or password is incorrect.');
+      return;
     }
+
+    localStorage.setItem("user", JSON.stringify({ name: registeredUser.name, email }));
+    navigate("/");
   };
 
   return (
-   
-    <div style={{
-      background: `url(https://itseeze.com/_webedit/cached-images/2761-0-0-1250-10000-7500-1344.png)`,
-      backgroundRepeat: "no-repeat",
-      backgroundSize: "cover",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      flexDirection: "column",
-      minHeight: "100vh",
-    
-    }}>
-     <div style={{backgroundColor: "#03172aba", padding: "60px", borderRadius: "20px", color:"white"}}>
-     <h2 style={{textAlign:"center", fontSize: "38px"}}>Login</h2>
-      <form onSubmit={handleSubmit}>
-       
-
-        <div className='form-group mb-3'>
-          <label>Email:</label>
-          <input
-            type="text"
-            name="email"
-            value={formData.email}
-            onChange={handleInputChange}
-            className='form-control'
-           
-          />
-          <span className="error"style={{color: "red"}}>{errors.email}</span>
+    <main className="auth-page">
+      <section className="auth-showcase">
+        <Link to="/" className="auth-brand">Shopcart<span>.</span></Link>
+        <div className="auth-showcase-copy">
+          <span className="auth-kicker">Welcome back</span>
+          <h1>Everything you love,<br />all in one place.</h1>
+          <p>Sign in to continue shopping, manage your cart, and discover new deals.</p>
         </div>
+        <div className="auth-orb auth-orb-one" />
+        <div className="auth-orb auth-orb-two" />
+      </section>
 
-        <div className='form-group mb-3'>
-          <label>Password:</label>
-          <input
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleInputChange}
-            className='form-control'
-          />
-          <span className="error" style={{color: "red"}}>{errors.password}</span>
+      <section className="auth-panel">
+        <div className="auth-card">
+          <Link to="/" className="auth-mobile-brand">Shopcart<span>.</span></Link>
+          <span className="auth-kicker">Member access</span>
+          <h2>Welcome back</h2>
+          <p className="auth-subtitle">Enter your details to continue to your account.</p>
+          <form onSubmit={handleSubmit} noValidate>
+            <label htmlFor="login-email">Email address</label>
+            <input id="login-email" type="email" name="email" value={formData.email}
+              onChange={handleInputChange} autoComplete="email" placeholder="you@example.com"
+              aria-invalid={Boolean(errors.email)} />
+            {errors.email && <span className="auth-error">{errors.email}</span>}
+
+            <label htmlFor="login-password">Password</label>
+            <div className="auth-password">
+              <input id="login-password" type={showPassword ? "text" : "password"} name="password"
+                value={formData.password} onChange={handleInputChange} autoComplete="current-password"
+                placeholder="Enter your password" aria-invalid={Boolean(errors.password)} />
+              <button type="button" onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}>
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+            {errors.password && <span className="auth-error">{errors.password}</span>}
+            {status && <div className="auth-status" role="alert">{status}</div>}
+
+            <button className="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <p className="auth-switch">New to Shopcart? <Link to="/signup">Create an account</Link></p>
         </div>
-        <button type="submit" className='btn btn-primary col-12 mt-3'>Submit</button>
-        <span >if you are not registered please signup <Link to="/signup">SignUp</Link></span>
-      </form>
-    </div>
-    </div>
-    
+      </section>
+    </main>
   );
 }
 

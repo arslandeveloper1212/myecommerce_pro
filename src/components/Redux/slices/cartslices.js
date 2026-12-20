@@ -53,6 +53,12 @@ const cartSlice = createSlice({
           state.cart = state.cart.filter((item)=>item.id !== action.payload)
         },
 
+        clearCart: (state) => {
+          state.cart = [];
+          state.totalQuantity = 0;
+          state.totalPrice = 0;
+        },
+
         increaseItemQuantity: (state,action)=>{
           state.cart= state.cart.map((item)=>{
             if(item.id === action.payload){
@@ -100,5 +106,5 @@ const cartSlice = createSlice({
 
 
 
-export const {addcart,getCartTotal, removeItem,increaseItemQuantity , decreaseItemQuantity } = cartSlice.actions;
+export const {addcart,getCartTotal, removeItem,increaseItemQuantity , decreaseItemQuantity, clearCart } = cartSlice.actions;
 export default cartSlice.reducer;
